@@ -63,12 +63,12 @@
     };
   };
 
-  # Custom theme file (downloaded from GitHub via activation script)
-  home.activation.downloadTheme = config.lib.dag.entryAfter ["writeBoundary"] ''
-    $DRY_RUN_CMD mkdir -p ~/.oh-my-zsh/custom/themes
-    if [[ ! -f ~/.oh-my-zsh/custom/themes/simple-headless.zsh-theme ]] || [[ $(find ~/.oh-my-zsh/custom/themes/simple-headless.zsh-theme -mtime +7) ]]; then
-      $DRY_RUN_CMD ${pkgs.curl}/bin/curl -fsSL -o ~/.oh-my-zsh/custom/themes/simple-headless.zsh-theme \
-        "https://raw.githubusercontent.com/H3xaChad/zsh-simple-headless-theme/main/simple-headless.zsh-theme"
-    fi
-  '';
+  # Download custom oh-my-zsh theme file
+  home.file = {
+    ".oh-my-zsh/custom/.keep".text = "";
+    ".oh-my-zsh/custom/themes/simple-headless.zsh-theme".source = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/H3xaChad/zsh-simple-headless-theme/main/simple-headless.zsh-theme";
+      sha256 = "sha256-1/v6defn6qzMD7LMNSLqqhS8tRPR4FXJ4Zs/xg66+0U=";
+    };
+  };
 }
